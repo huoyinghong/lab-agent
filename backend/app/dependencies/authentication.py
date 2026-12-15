@@ -10,6 +10,7 @@ from app.utils.jwt import decode_access_token
 
 security = HTTPBearer()
 
+#Check user existence every time when user access the API.
 def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security), db: Session = Depends(get_db)) -> User:
 
     token = credentials.credentials
