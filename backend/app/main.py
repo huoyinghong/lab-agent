@@ -10,6 +10,8 @@ from app.common.exception import (
     validation_exception_handler,
     global_exception_handler,
 )
+from starlette.middleware.cors import CORSMiddleware
+
 
 
 app = FastAPI()
@@ -19,6 +21,17 @@ app.add_exception_handler(BusinessException, business_exception_handler)
 app.add_exception_handler(HTTPException, http_exception_handler)
 app.add_exception_handler(RequestValidationError, validation_exception_handler)
 app.add_exception_handler(Exception, global_exception_handler)
+
+
+origins = [
+    "http://localhost:5173",
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins, 
+    allow_credentials=True, 
+    allow_methods=["*"], 
+    allow_headers=["*"])
 
 @app.get("/")
 def root():

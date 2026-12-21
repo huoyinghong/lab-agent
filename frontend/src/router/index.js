@@ -19,4 +19,16 @@ const router = createRouter({
   ]
 })
 
+import { getToken } from '@/utils/authentication'
+
+router.beforeEach((to, from) => {
+  const token = getToken()
+
+  if (to.path === '/login' || to.path === '/register') {
+    return true
+  } else {
+    return token ? true : '/login'
+  }
+})
+
 export default router

@@ -27,6 +27,10 @@ import { reactive, ref } from 'vue'
 import { Lock, User } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus';
 import router from '@/router';
+import { loginApi } from '@/api/authentication';
+import { useUser } from '@/utils/user';
+
+const {saveLoginData} = useUser()
 
 const form = reactive({
     username: '',
@@ -37,11 +41,13 @@ const loadingValue = ref(false);
 
 const login = async () => {
     loadingValue.value = true;
-    await setTimeout(() => {
-        loadingValue.value = false;
+    const res = await loginApi(form);
+    loadingValue.value = false;
+    if(res.code === 200){
+        saveLoginData(res.data);
         ElMessage.success('Login successful!');
-        router.push('/manager/home');
-    }, 2000);
+        router.push('/manager/home');   
+    }
 }
 </script>
 

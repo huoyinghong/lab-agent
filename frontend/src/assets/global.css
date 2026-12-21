@@ -43,3 +43,7 @@ a {
 img {
   max-width: 100%;
 }
+
+.el-tootip__trigger{
+  outline: none !important;
+}
