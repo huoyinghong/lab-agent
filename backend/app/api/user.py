@@ -12,6 +12,6 @@ def get_user_info(current_user: User = Depends(get_current_user)):
         "code": 200,
         "message": "User info retrieved successfully",
         "data": {
-            "user": UserResponse.model_validate(current_user)
+            "user": UserResponse.model_validate(current_user)# sql orm obj  -> Pydantic obj
         }
     }

@@ -8,3 +8,12 @@ export function loginApi(data) {
     data
   })
 }
+
+
+export function registerApi(data){
+  return service({
+    url: '/api/authentication/register',
+    method: 'post',
+    data
+  })
+}

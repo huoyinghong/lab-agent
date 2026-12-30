@@ -1,28 +1,23 @@
 from fastapi import APIRouter, Depends
-from app.schemas.authentication import LoginRequest, LoginResponse
+from app.schemas.authentication import LoginRequest, RegisterRequest
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.model.user import User
-from app.schemas.user import UserResponse
-from app.utils.jwt import create_access_token
-from app.utils.password import verify_password
 from app.common.response import Response
-from app.common.exception import BusinessException
+from backend.app.services import auth_service
+
 
 router = APIRouter(prefix="/authentication", tags=["Authentication"])
 
 @router.post("/login")
 def login(login_request: LoginRequest, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.username == login_request.username).first()
-
-    #Password and Username verification
-    if not user or not verify_password(login_request.password, user.password):
-        raise BusinessException(message="Invalid username or password")
-
-    #User status verification
-    if user.status != 1:
-        raise BusinessException(message="User account is inactive or banned")
+    result = auth_service.login(db, login_request)
+    
+    return Response.success(message = "Login successful", data = result)
 
 
-    token = create_access_token(user.id)
-    return Response.success(message = "Login successful", data = LoginResponse(token=token, user=UserResponse.model_validate(user)))   
+
+@router.post("/register")
+def register(register_request: RegisterRequest, db: Session = Depends(get_db)):
+    auth_service.register(db, register_request)
+    
+    return Response.success(message = "Register successful")
